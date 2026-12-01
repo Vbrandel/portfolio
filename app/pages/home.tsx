@@ -12,6 +12,7 @@ import tags from "../data/tags.json";
 
 import { FaBriefcase, FaCode } from "react-icons/fa";
 import { HiUser } from "react-icons/hi2";
+import { HiOutlinePlusSm } from "react-icons/hi";
 
 export function Welcome() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -31,7 +32,7 @@ export function Welcome() {
       <Cards
         title="À propos de moi"
         iconClassName={HiUser}
-        content="Je suis un développeur web basé à Rouen, passionné par la création d’interfaces modernes avec React. Actuellement en recherche d’une alternance, je souhaite rejoindre une équipe afin d’apporter ma créativité et de développer mes compétences sur des projets concrets."
+        content="Passionné par le développement web, j'aime concevoir des interfaces modernes, intuitives et soignées. Avec un intérêt particulier pour React, je suis disponible pour de nouvelles opportunités et prêt à mettre ma créativité et mes compétences au service de projets ambitieux."
       />
 
       {/* Compétences */}
@@ -64,13 +65,18 @@ export function Welcome() {
             />
           ))}
 
-          <Link
+          <Link 
             to="/projets"
-            className="hidden rounded-xl bg-stone-600 p-3 text-center font-bold text-stone-200 hover:bg-stone-400 sm:block md:size-fit 2xl:hidden"
-          >
-            Mes autres projets{" "}
-            <span className="fa-solid fa-arrow-right mr-2" />
+            className=""
+            >
+              <p className="inline-flex items-center justify-center gap-1 text-stone-200 bg-sidebarcolor p-3 pr-5 rounded-md hover:bg-sidebarcolor/90">
+                <HiOutlinePlusSm className="shrink-0" aria-hidden="true" />
+                Mes autres projets
+              </p>
+
           </Link>
+
+
 
           <CardsProject className="justify-center text-center md:hidden 2xl:flex">
             <i className="fa-solid fa-laptop-code text-8xl text-title" />

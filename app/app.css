@@ -19,7 +19,22 @@ body {
 }
 
 .contact-card {
-  background-image: url("/assets/bg-main.jpeg");
+  position: relative;
+  background-image: url("/assets/test.png");
   background-size: cover;
   background-position: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(11, 28, 59, 0.7) 0%, rgba(11, 28, 59, 0.7) 30%, rgba(0, 0, 0, 0) 100%);
+}
+
+.contact-card > * {
+  position: relative;
+  z-index: 1;
 }
