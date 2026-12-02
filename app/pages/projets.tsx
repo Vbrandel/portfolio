@@ -1,12 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { FaBriefcase } from "react-icons/fa";
+
 import Cards from "../components/Cards";
 import CardsProject from "~/components/CardsProject";
-import Tags from "~/components/Tags";
-import { ContactUs } from "~/components/ContactUs";
-import { Link } from "react-router-dom";
 import Modal from "~/components/Modal";
+
 // @ts-ignore
-import projects from '../data/projects.json';
+import projects from "../data/projects.json";
 
 export default function Projets() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -18,13 +19,17 @@ export default function Projets() {
   };
 
   return (
-    <main className="md:p-4 flex flex-col gap-4">
-      <Link to="/" className="text-stone-800 bg-stone-200 p-3 rounded-xl font-bold md:size-fit text-center hover:bg-stone-100"><span className="fa-solid fa-arrow-left mr-2"></span>Revenir à l'accueil</Link>
-      <Cards
-      title="A propos de moi"
-      iconClassName="fa-solid fa-book"
-       className="col-span-2">
-        <div className="grid grid-cols-1 md:grid-cols-3 2xl:grid-cols-4 gap-4">
+    <main className="flex flex-col gap-4 md:p-1">
+      <Link
+        to="/"
+        className="rounded-xl bg-stone-200 p-3 text-center font-bold text-stone-800 transition hover:bg-stone-100 md:size-fit"
+      >
+        <span className="fa-solid fa-arrow-left mr-2" />
+        Revenir à l'accueil
+      </Link>
+
+      <Cards title="Projets" iconClassName={FaBriefcase} className="col-span-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 2xl:grid-cols-4">
           {projects.map((project: any) => (
             <CardsProject
               key={project.title}
@@ -36,44 +41,79 @@ export default function Projets() {
           ))}
         </div>
       </Cards>
+
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
         {selectedProject && (
           <div>
-          {selectedProject.img && (
-            <img
-              src={selectedProject.img}
-              alt={selectedProject.title}
-              className="w-[700px] h-[300px] md:h-[300px] object-cover rounded-xl mx-auto mb-4"
-            />
-          )}
-          <h3 className="text-xl text-stone-800 font-bold mb-2">{selectedProject.title}</h3>
-          <p className="mb-2">{selectedProject.description}</p>
-          {selectedProject.stack && (
-            <div className="mb-2">
-              <div className="flex flex-wrap gap-2 mt-1 mb-6">
-                {selectedProject.stack.map((tech: string) => (
-                  <span
-                    key={tech}
-                    className="bg-stone-800 text-stone-200 px-2 py-1 rounded-xl text-xs font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
+            {selectedProject.img && (
+              <div className="mb-5 overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100">
+                <img
+                  src={selectedProject.img}
+                  alt={selectedProject.title}
+                  className="h-56 w-full object-cover md:h-64"
+                />
               </div>
-            </div>
-          )}
-            <div className="flex gap-4">
-              {selectedProject.link && (
-                <a href={selectedProject.link} target="_blank" rel="noopener noreferrer" className="text-stone-800 bg-stone-300 p-3 rounded-xl font-bold hover:bg-stone-300/60">
-                  <i className="fa-brands fa-github px-1 text-2xl"></i>
-                </a>
-              )}{selectedProject.demo && (
-                <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className="text-stone-800 bg-stone-300 p-3 rounded-xl font-bold hover:bg-stone-300/60 ">
-                  <i className="fa-solid fa-globe px-1 text-2xl"></i>
-                </a>
-              )}
-            </div>
-        </div>
+            )}
+
+            <h3 className="mb-2 text-2xl font-bold text-title">
+              {selectedProject.title}
+            </h3>
+            <p className="mb-5 text-sm leading-relaxed text-stone-700 md:text-base">
+              {selectedProject.description}
+            </p>
+
+            {selectedProject.stack && selectedProject.stack.length > 0 && (
+              <div className="mb-6">
+                <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                  Technologies utilisées
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedProject.stack.map((tech: string, index: number) => (
+                    <span
+                      key={`${tech}-${index}`}
+                      className="rounded-lg border border-black/5 bg-stone-200/70 px-2.5 py-1 text-xs font-medium text-stone-800"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {selectedProject.warning && (
+              <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
+                ⚠️ {selectedProject.warning}
+              </div>
+            )}
+
+            {(selectedProject.demo || selectedProject.link) && (
+              <div className="flex flex-wrap gap-3 border-t border-stone-200/80 pt-4">
+                {selectedProject.demo && (
+                  <a
+                    href={selectedProject.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-sidebarcolor px-4 py-2.5 text-sm font-semibold text-stone-100 transition hover:bg-sidebarcolor/90"
+                  >
+                    <i className="fa-solid fa-globe" />
+                    Lancer la démo
+                  </a>
+                )}
+
+                {selectedProject.link && (
+                  <a
+                    href={selectedProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 transition hover:bg-stone-100"
+                  >
+                    <i className="fa-brands fa-github text-base" />
+                    Voir sur GitHub
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
         )}
       </Modal>
     </main>

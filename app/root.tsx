@@ -35,7 +35,7 @@ export function Layout() {
   const location = useLocation();
   const isProjetsPage = location.pathname === "/projets";
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="fr" className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,10 +45,14 @@ export function Layout() {
       <body>
         {/* Layout */}
         <div className="flex-col h-screen md:flex md:flex-row">
-          {/* Sidebar */}
-          <div className={`md:w-1/5 text-white${isProjetsPage ? " hidden md:block" : ""}`}>
-            <Sidebar />
-          </div>
+        {/* Sidebar */}
+        <div
+          className={`shrink-0 text-white md:w-1/3 lg:w-1/5 ${
+            isProjetsPage ? "hidden md:block" : ""
+          }`}
+        >
+          <Sidebar />
+        </div>
 
           {/* Content */}
           <div className="flex-1 overflow-y-auto p-6">
