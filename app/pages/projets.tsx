@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+
 import { FaBriefcase } from "react-icons/fa";
+import { FaArrowLeftLong } from "react-icons/fa6";
 
 import Cards from "../components/Cards";
 import CardsProject from "~/components/CardsProject";
 import Modal from "~/components/Modal";
 
-// @ts-ignore
 import projects from "../data/projects.json";
 
 export default function Projets() {
@@ -20,13 +21,12 @@ export default function Projets() {
 
   return (
     <main className="flex flex-col gap-4 md:p-1">
-      <Link
-        to="/"
-        className="rounded-xl bg-stone-200 p-3 text-center font-bold text-stone-800 transition hover:bg-stone-100 md:size-fit"
-      >
-        <span className="fa-solid fa-arrow-left mr-2" />
-        Revenir à l'accueil
-      </Link>
+          <Link to="/">
+            <p className="inline-flex items-center justify-center gap-1 rounded-md bg-sidebarcolor p-3 pr-5 text-stone-200 hover:bg-sidebarcolor/90">
+              <FaArrowLeftLong className="shrink-0" aria-hidden="true" />
+              Mes autres projets
+            </p>
+          </Link>
 
       <Cards title="Projets" iconClassName={FaBriefcase} className="col-span-2">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 2xl:grid-cols-4">

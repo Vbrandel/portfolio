@@ -47,7 +47,7 @@ export function Welcome() {
         title="Mes projets"
         iconClassName={FaBriefcase}
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 2xl:grid-cols-3">
           {projectsToShow.map((project) => (
             <CardsProject
               key={project.title}
@@ -64,17 +64,6 @@ export function Welcome() {
               Mes autres projets
             </p>
           </Link>
-
-          <CardsProject className="justify-center text-center md:hidden 2xl:flex">
-            <i className="fa-solid fa-laptop-code text-8xl text-title" />
-            <h3 className="text-title">Retrouvez tous mes projets</h3>
-            <Link
-              to="/projets"
-              className="rounded-xl bg-stone-200 p-3 text-center font-bold text-title hover:bg-stone-100"
-            >
-              Mes projets
-            </Link>
-          </CardsProject>
         </div>
       </Cards>
 

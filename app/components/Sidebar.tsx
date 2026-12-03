@@ -62,10 +62,18 @@ const Sidebar = () => {
         </a>
       </div>
 
-      <a href="#contact-form" className={`${outlineBtn} mx-auto`}>
+      <button
+        onClick={() => {
+          document.getElementById("contact")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }}
+        className={`${outlineBtn} mx-auto`}
+      >
         <i className="fa-solid fa-paper-plane mr-2" aria-hidden="true"></i>
         Me contacter
-      </a>
+      </button>
     </aside>
   );
 };
